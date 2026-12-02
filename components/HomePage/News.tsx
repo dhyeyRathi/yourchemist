@@ -1,6 +1,5 @@
 import React from 'react'
 import Heading, { HeadingHighlight } from '../ui/Heading'
-import Button, { ArrowButtons } from '../Button'
 import NewsCard from '../ui/NewsCard'
 
 export interface BlogPost {
@@ -27,7 +26,7 @@ const News = () => {
             title: "Managing Seasonal Allergies: Simple Steps for Relief",
             category: "Lifestyle & Wellness",
             author: "Admin",
-            imageStyle: "object-cover object-[70%_30%] -scale-x-100",
+            imageStyle: "object-cover object-[30%_30%]",
             date: {
                 day: "16",
                 month: "Jan",
@@ -66,7 +65,10 @@ const News = () => {
     ]
 
     return (
-        <section className='w-full items-center flex flex-col gap-[36px]'>
+        <section className='w-full items-center flex flex-col gap-[36px] overflow-y-clip relative py-16'>
+            <div className='h-[800px] w-[350px] bg-[#FAAE43] rotate-[104deg] blur-[250px] absolute top-[-547px] left-[450px] z-[-10]' />
+            <div className='h-[800px] w-[350px] bg-[#B2D236]/30 rotate-[-75deg] blur-[250px] absolute top-[-547px] left-[-300px] z-[-20]' />
+            <div className='h-[800px] w-[350px] bg-[#B2D236]/30 rotate-[-75deg] blur-[250px] absolute top-[-547px] left-[850px] z-[-20]' />
             <div className='w-full flex justify-between items-end'>
                 <Heading className=''>
                     Stay Informed, Stay Healthy
@@ -84,7 +86,6 @@ const News = () => {
 
                 </div> */}
             </div>
-            <Button className='mt-[-8px]'>View All Treatments</Button>
 
         </section >
     )
