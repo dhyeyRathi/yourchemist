@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import React from 'react'
-import { GreyStar, HalfYellowStar, YellowStar } from '../Icons/Stars'
+import { EmptyStar, GreyStar, HalfYellowStar, YellowStar } from '../Icons/Stars'
 
 interface TestimonialCardProps {
     id?: number
@@ -18,17 +18,17 @@ const TestimonialCard = ({ id, className, body, author = "Marina Lewis", avatar 
     const hasHalf = rating % 1 !== 0;
     const emptyCount = 5 - fullCount - (hasHalf ? 1 : 0);
     return (
-        <div className='p-[50px] rounded-[30px] shrink-0 w-[500px] h-[265px] flex flex-col bg-white overflow-hidden shadow-[0px_0px_20px_rgb(0_0_0_/_0.15)]'>
-            <div className='w-full h-full bg-[#0D1E3A]/3 flex flex-col'>
+        <div className='p-6 sm:p-8 xl:p-[50px] rounded-[20px] xl:rounded-[30px] shrink-0 w-full xl:w-[500px] min-h-[240px] xl:h-[265px] flex flex-col bg-white overflow-hidden shadow-[0px_0px_20px_rgb(0_0_0_/_0.15)]'>
+            <div className='w-full h-full bg-[#0D1E3A]/3 flex flex-col justify-between gap-4 xl:gap-0'>
                 <div className='w-full'>
-                    <h3 className='text-[16px] max-w-[80%] text-[#727272]'>
+                    <h3 className='text-[15px] sm:text-[16px] max-w-full sm:max-w-[85%] xl:max-w-[80%] text-[#727272]'>
                         {body}
                     </h3>
                 </div>
-                <div className='flex items-center gap-6'>
+                <div className='flex items-center gap-4 sm:gap-6'>
                     <hr className='w-full h-[2px] border-[2px] ' />
-                    <div className='bg-white p-2 items-center justify-center rounded-full shadow-[0px_0px_20px_rgb(0_0_0_/_0.15)] w-auto flex'>
-                        <Image src={avatar} alt={author} width={1000} height={1000} className='w-[60px] h-auto' />
+                    <div className='bg-white p-2 items-center justify-center rounded-full shadow-[0px_0px_20px_rgb(0_0_0_/_0.15)] w-auto flex shrink-0'>
+                        <Image src={avatar} alt={author} width={1000} height={1000} className='w-[48px] xl:w-[60px] h-auto' />
                     </div>
                 </div>
 
@@ -46,7 +46,7 @@ const TestimonialCard = ({ id, className, body, author = "Marina Lewis", avatar 
                             <YellowStar key={`full-${id}-${index}`} />
                         ))}
                         {Array.from({ length: emptyCount }).map((_, index) => (
-                            <GreyStar key={`empty-${id}-${index}`} />
+                            <EmptyStar key={`empty-${id}-${index}`} />
                         ))}
                     </div>
 

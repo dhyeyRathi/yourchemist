@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${acumin.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${acumin.variable} overflow-x-clip`}>
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/fsm1fry.css"></link>
       </head>
 
-      <body className="min-h-full w-full overflow-x-hidden relative text-secondary flex flex-col items-center">
+      <body className="min-h-full w-full overflow-x-clip relative text-secondary flex flex-col items-center">
 
         {children}
       </body>

@@ -35,26 +35,26 @@ const Treatments = () => {
         },
     ]
     return (
-        <section className='w-full items-center flex flex-col gap-[36px]'>
-            <div className='w-full flex justify-between items-end'>
-                <Heading className='max-w-[70%] text-start'>
+        <section className='w-full items-center flex flex-col gap-6 sm:gap-8 xl:gap-[36px]'>
+            <div className='w-full flex justify-between items-end gap-3 sm:gap-4'>
+                <Heading className='flex-1 min-w-0 xl:flex-none xl:max-w-[70%] text-start'>
                     Looking for Better Health? Browse Our
                     <HeadingHighlight> Treatments </HeadingHighlight> or Refill Your
                     <HeadingHighlight> Prescriptions </HeadingHighlight> Today
                 </Heading>
-                <ArrowButtons className='mb-2' />
+                <ArrowButtons className='mb-1 sm:mb-2 shrink-0' />
             </div>
-            <div className='flex w-full gap-[24px]'>
+            <div className='grid grid-cols-1 md:grid-cols-2 xl:flex w-full gap-[24px]'>
                 {treatmentCards.map((card) =>
                     <TreatmentCard image={card.image} key={card.image} alt={card.alt} text={card.text} />)}
-                <div className='relative  w-[425px] bg-[#F6FAE7] h-[540px] rounded-[20px] overflow-hidden
-                flex flex-col'>
-                    <div className='flex flex-1 flex-col p-[20px] gap-[20px]'>
-                        <h3 className='text-[32px] font-agenda font-[600] text-[#282828] leading-[40px] pointer-events-none'>Order your prescriptions anytime using our mobile app.</h3>
-                        <p className='font-[300] text-[#727272] text-[16px] pointer-events-none'>
+                <div className='relative w-full md:col-span-2 xl:col-span-1 xl:w-[425px] bg-[#F6FAE7] min-h-[420px] md:min-h-[300px] xl:h-[540px] rounded-[20px] overflow-hidden
+                flex flex-col md:flex-row xl:flex-col'>
+                    <div className='flex flex-1 flex-col p-[20px] gap-4 sm:gap-[20px] justify-center xl:justify-start'>
+                        <h3 className='text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] xl:text-[32px] font-agenda font-[600] text-[#282828] xl:leading-[40px] pointer-events-none'>Order your prescriptions anytime using our mobile app.</h3>
+                        <p className='font-[300] text-[#727272] text-[15px] sm:text-[16px] pointer-events-none'>
                             Upload your prescription, track your order, and get medicines delivered to your door.
                         </p>
-                        <div className='flex gap-[16px]'>
+                        <div className='flex flex-wrap gap-[16px]'>
                             <button>
                                 <GooglePlay />
                                 <span className='sr-only'>Download from google play</span>
@@ -66,13 +66,13 @@ const Treatments = () => {
 
                         </div>
                     </div>
-                    <div className='self-end flex items-end pr-10 '>
-                        <MobileBanner className='' />
+                    <div className='self-center md:self-end flex items-end pr-0 md:pr-6 xl:pr-10 shrink-0'>
+                        <MobileBanner className='max-w-full h-auto' />
                     </div>
 
                 </div>
             </div>
-            <Button className='mt-[-8px]'>View All Treatments</Button>
+            <Button className='xl:mt-[-8px]'>View All Treatments</Button>
 
         </section >
     )

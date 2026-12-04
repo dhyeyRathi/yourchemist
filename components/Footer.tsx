@@ -116,12 +116,12 @@ const Footer = () => {
 
     return (
         <section className='w-full flex flex-col items-center'>
-            <WaterMark />
+            <WaterMark className='w-full max-w-[1053px] h-auto px-4 xl:px-0' />
 
             <div className='w-full bg-secondary flex flex-col py-[34px] items-center'>
-                <div className='w-full max-w-[1440px] px-[60px] flex flex-col gap-[12px]'>
-                    <div className='w-full flex gap-[64px]'>
-                        <div className=' flex gap-[52px] text-white'>
+                <div className='w-full max-w-[1440px] px-[20px] sm:px-[40px] xl:px-[60px] flex flex-col gap-[12px]'>
+                    <div className='w-full flex flex-col xl:flex-row gap-10 xl:gap-[64px]'>
+                        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:flex gap-8 sm:gap-10 xl:gap-[52px] text-white'>
                             {footerData.map((data) =>
                                 <div key={data.id} className='flex flex-col gap-[20px]'>
                                     <span className='text-20'>
@@ -160,7 +160,7 @@ const Footer = () => {
 
                                 </div>)}
                         </div>
-                        <div className='flex flex-col text-14 gap-[24px] max-w-[285px] text-white'>
+                        <div className='flex flex-col text-14 gap-[24px] max-w-full xl:max-w-[285px] text-white'>
                             <p className=''>
                                 Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the.
                             </p>
@@ -174,7 +174,7 @@ const Footer = () => {
                                 <Link href={`https://in.linkedin.com/`}><LinkedIn />
                                     <span className='sr-only'>LinkedIn button</span></Link>
                             </div>
-                            <div className='flex gap-[10px]'>
+                            <div className='flex gap-[10px] flex-wrap'>
                                 <span><RegisteredPharmacy /></span>
                                 <span><NHS /></span>
                                 <span><SecuritySSL /></span>
@@ -187,12 +187,12 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className='w-full flex justify-between items-center py-[28px] border-y border-[#23588F]/50'>
+                    <div className='w-full flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-[28px] border-y border-[#23588F]/50'>
                         <span className='text-white text-14'>
                             © 2024 Digital Health Pharmacy Ltd. All rights reserved.
                             <br />Registered in England & Wales. Company No: 12345678
                         </span>
-                        <div className='flex gap-[24px]'>
+                        <div className='flex flex-wrap gap-[24px]'>
                             {links.map((link, index: number) =>
                                 <Link href={link.href} key={link.name} className='text-white flex gap-2 items-center text-14'>
                                     {link.name} <span><LinkSquare className='mt-[-1px] fill-white' /></span>

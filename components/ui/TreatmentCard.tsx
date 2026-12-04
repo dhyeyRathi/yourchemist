@@ -19,8 +19,8 @@ interface TreatmentCardProps {
 
 const TreatmentCard = ({ image, text, alt }: TreatmentCardProps) => {
     return (
-        <div className='relative h-auto w-auto max-w-[425px] max-h-[540px] rounded-[20px] overflow-hidden '>
-            <Image src={image} alt={alt} width={1000} height={1000} className='w-full h-full' />
+        <div className='relative h-[420px] sm:h-[480px] xl:h-auto w-full xl:w-auto xl:max-w-[425px] max-h-[540px] rounded-[20px] overflow-hidden '>
+            <Image src={image} alt={alt} width={1000} height={1000} className='w-full h-full object-cover' />
             < div className=' bg-black opacity-20 absolute inset-0 z-2' />
             {
                 text &&
