@@ -52,8 +52,8 @@ const SearchHints = () => {
 
 
 
-            {isTyping && filteredConditions.length > 0 && <div className='absolute bg-white justify-center inset-x-0 top-16 z-50 rounded-[10px] py-[8px] px-[20px] overflow-y-auto
-        flex flex-col shadow-[0px_10px_10px_rgb(0_0_0_/_0.15)]' >
+            {isTyping && filteredConditions.length > 0 && <div className='absolute bg-white inset-x-0 top-16 z-50 rounded-[10px] py-[8px] px-[20px] overflow-y-auto
+        flex flex-col shadow-[0px_10px_10px_rgb(0_0_0_/_0.15)] max-h-[300px]' >
                 <ul className='w-full h-full'>
                     {filteredConditions.map((con, index) => (
                         <li key={con.slug} className={`w-full py-[12px] text-[14px] flex items-center justify-between   ${index === filteredConditions.length - 1 ?
