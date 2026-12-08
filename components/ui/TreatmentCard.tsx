@@ -33,7 +33,7 @@ const TreatmentCard = ({ image, text, alt }: TreatmentCardProps) => {
                             text.pages.map((page) =>
                                 <Link href={page.href} className='cursor-pointer text-[14px] group text-[#282828] hover:text-primary transition-all duration-300 flex justify-between w-full items-center' key={page.label}>
                                     {page.label}
-                                    <span className='mr-[2px] group-hover:mr-[0px] transition-all duration-300'><LongArrowRight className='stroke-[#282828] group-hover:stroke-primary
+                                    <span className='mr-[2px] group-hover:mr-[0px] transition-all duration-300'><LongArrowRight classNamePath='stroke-[#282828] group-hover:stroke-primary
                                     transition-all duration-300' /></span>
                                 </Link>)
                         }

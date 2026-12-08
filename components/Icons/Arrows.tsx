@@ -14,10 +14,12 @@ export const ArrowRight = (props: SVGProps<SVGSVGElement>) => {
 }
 
 
-export const LongArrowRight = ({ className, ...props }: SVGProps<SVGSVGElement>) => {
+export const LongArrowRight = ({ classNamePath, ...props }: SVGProps<SVGSVGElement> & {
+    classNamePath?: string;
+}) => {
     return (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-            <path d="M4 12L20 12M14 6L20 12L14 18" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={`${className}`} />
+            <path d="M4 12L20 12M14 6L20 12L14 18" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={`${classNamePath}`} />
         </svg>
     )
 }

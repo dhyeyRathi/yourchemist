@@ -7,34 +7,116 @@ import Button from './Button'
 import { Search } from './Icons/Search'
 import { Cart } from './Icons/Cart'
 import { ArrowDropdown } from './Icons/ArrowDropdown'
+import Dropdown from './ui/Dropdown'
 
 const Header = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [dropdownOpen, setDropdownOpen] = useState<number>(0);
+    const [mobileDropdownOpen, setMobileDropdownOpen] = useState<number>(0);
 
     const navItems = [
         {
             id: 1,
             href: "",
             label: "NHS Care & Support",
-            dropdown: true
+            dropdown: {
+                dropdown: true,
+                linksFirstColumn: [
+                    { label: "NHS Pharmacy First", href: "/nhs-pharmacy-first" },
+                ],
+                linksSecondColumn: [
+                    {
+                        label: "Acute Sore Throat",
+                        href: "/conditions/acute-sore-throat",
+                        description: "An earache refers to pain in one or both ears and can range from a dull."
+                    },
+                    {
+                        label: "Acute Sinusitis",
+                        href: "/conditions/acute-sinusitis",
+                        description: "An earache refers to pain in one or both ears and can range from a dull."
+                    },
+                    {
+                        label: "Acute Otitis Media",
+                        href: "/conditions/acute-otitis-media",
+                        description: "An earache refers to pain in one or both ears and can range from a dull."
+                    }
+                ],
+                imageColumn: "/Images/throat.png"
+            }
         },
         {
             id: 2,
             href: "",
             label: "Everyday Ailments",
-            dropdown: true
+            dropdown: {
+                dropdown: true,
+                linksFirstColumn: [
+                    { label: "Vaccinations", href: "/vaccinations" },
+                    { label: "Bladder & Intimate Health", href: "/bladder-intimate-health" },
+                    { label: "Skin & Scalp Conditions", href: "/skin-scalp-conditions" },
+                    { label: "Pain, Sleep & General Wellness", href: "/pain-sleep-wellness" },
+                    { label: "Travel & Parasite Prevention", href: "/travel-parasite-prevention" },
+                ],
+                linksSecondColumn: [
+                    {
+                        label: "Colic",
+                        href: "/conditions/colic",
+                        description: "An earache refers to pain in one or both ears and can range from a dull."
+                    },
+                    {
+                        label: "Constipation",
+                        href: "/conditions/constipation",
+                        description: "An earache refers to pain in one or both ears and can range from a dull."
+                    },
+                    {
+                        label: "Diarrhoea",
+                        href: "/conditions/diarrhoea",
+                        description: "An earache refers to pain in one or both ears and can range from a dull."
+                    }
+                ],
+                imageColumn: "/Images/baby.png"
+            },
         },
         {
             id: 3,
             href: "",
             label: "Lifestyle Treatments",
-            dropdown: true
+            dropdown: {
+                dropdown: true,
+                linksFirstColumn: [
+                    { label: "Skin", href: "/skin" },
+                    { label: "Women's Health", href: "/womens-health" },
+                    { label: "Men's Health", href: "/mens-health" },
+                    { label: "Weight Management", href: "/weight-management" },
+                    { label: "Sexual Health", href: "/sexual-health" },
+                ],
+                linksSecondColumn: [
+                    {
+                        label: "Acne",
+                        href: "/conditions/acne",
+                        description: "A common skin condition that causes spots, oily skin and sometimes painful skin."
+                    },
+                    {
+                        label: "Eczema & Dermatitis",
+                        href: "/conditions/eczema-dermatitis",
+                        description: "Skin conditions that cause dry, itchy, inflamed and irritated skin."
+                    },
+                    {
+                        label: "Rosacea",
+                        href: "/conditions/rosacea",
+                        description: "A long-term skin condition that causes facial redness and visible blood vessels."
+                    }
+                ],
+                imageColumn: "/Images/acne.png"
+            }
         },
         {
             id: 4,
             href: "",
             label: "Shop",
-            dropdown: false
+            dropdown: {
+                dropdown: false,
+            }
         },
     ]
     return (
@@ -66,19 +148,46 @@ const Header = () => {
             </div>
             <div className='shadow-yc-header px-4 sm:px-[24px] py-2.5 sm:py-[12px]
                rounded-[20px] xl:rounded-[30px] w-full bg-white
-               max-w-[1320px] flex items-center justify-between gap-2'>
+               max-w-[1320px] flex items-center justify-between gap-2 relative'>
 
                 <Link href="/" className='shrink-0'>
                     <Logo className='w-[140px] sm:w-[170px] xl:w-auto h-auto' />
                 </Link>
                 <ul className='hidden xl:flex text-14 font-acumin gap-[24px] items-center'>
                     {navItems.map((item) => (
-                        <li key={item.id} className='flex items-center group duration-300 transition-all hover:text-primary'>
-                            <Link href={item.href} className='flex gap-[2px] items-center'>{item.label}
-                                <span className='mt-[-3px] group-hover:rotate-180  duration-300 transition-all  '>{
-                                    item.dropdown && <ArrowDropdown />}
+                        <li
+                            key={item.id}
+                            className='flex items-center'
+                            onMouseEnter={() => setDropdownOpen(item.dropdown.dropdown ? item.id : 0)}
+                        >
+                            <Link
+                                href={item.href || '#'}
+                                aria-expanded={item.dropdown.dropdown ? dropdownOpen === item.id : undefined}
+                                onClick={(e) => {
+                                    if (!item.href && item.dropdown.dropdown) {
+                                        e.preventDefault();
+                                        setDropdownOpen((prev) => (prev === item.id ? 0 : item.id));
+                                    }
+                                }}
+                                className='flex gap-[2px] items-center duration-300 transition-all group hover:text-primary'
+                            >
+                                {item.label}
+                                <span className={`mt-[-3px] duration-300 transition-all ${dropdownOpen === item.id ? 'rotate-180' : 'group-hover:rotate-180'}`}>
+                                    {item.dropdown.dropdown && <ArrowDropdown />}
                                 </span>
                             </Link>
+                            {dropdownOpen === item.id && item.dropdown.dropdown && (
+                                <div className='xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:top-full xl:pt-3 xl:w-[min(1165px,calc(100vw-3rem))] z-50'>
+                                    <Dropdown
+                                        linksFirstColumn={item.dropdown.linksFirstColumn}
+                                        linksSecondColumn={item.dropdown.linksSecondColumn}
+                                        imageColumn={`${item.dropdown.imageColumn}`}
+                                        onLinkClick={() => setDropdownOpen(0)}
+                                        onMouseLeave={() => setDropdownOpen(0)}
+                                    />
+                                </div>
+                            )}
+
                         </li>
                     ))}
                 </ul>
@@ -110,18 +219,45 @@ const Header = () => {
             </div>
 
             {mobileMenuOpen && (
-                <div className='xl:hidden w-full max-w-[1320px] mt-2 bg-white rounded-[20px] shadow-yc-header border border-[#E8E8E8] p-5 flex flex-col gap-4'>
+                <div className='xl:hidden w-full max-w-[1320px] max-h-[calc(100vh-90px)] overflow-y-auto mt-2 bg-white rounded-[20px] shadow-yc-header border border-[#E8E8E8] p-5 flex flex-col gap-4'>
                     <ul className='flex flex-col gap-3 text-16 font-acumin'>
                         {navItems.map((item) => (
                             <li key={item.id} className='border-b border-[#E8E8E8]/60 pb-2.5 last:border-b-0 last:pb-0'>
-                                <Link
-                                    href={item.href}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className='flex items-center justify-between text-secondary hover:text-primary transition-colors duration-300'
-                                >
-                                    <span>{item.label}</span>
-                                    {item.dropdown && <ArrowDropdown />}
-                                </Link>
+                                {item.dropdown.dropdown ? (
+                                    <>
+                                        <button
+                                            type='button'
+                                            onClick={() => setMobileDropdownOpen((prev) => (prev === item.id ? 0 : item.id))}
+                                            aria-expanded={mobileDropdownOpen === item.id}
+                                            className='w-full min-h-[44px] flex items-center justify-between text-secondary hover:text-primary transition-colors duration-300'
+                                        >
+                                            <span>{item.label}</span>
+                                            <span className={`transition-transform duration-300 ${mobileDropdownOpen === item.id ? 'rotate-180' : ''}`}>
+                                                <ArrowDropdown />
+                                            </span>
+                                        </button>
+                                        {mobileDropdownOpen === item.id && (
+                                            <Dropdown
+                                                className='mt-2 drop-shadow-none border border-[#E8E8E8]'
+                                                linksFirstColumn={item.dropdown.linksFirstColumn}
+                                                linksSecondColumn={item.dropdown.linksSecondColumn}
+                                                imageColumn={`${item.dropdown.imageColumn}`}
+                                                onLinkClick={() => {
+                                                    setMobileMenuOpen(false);
+                                                    setMobileDropdownOpen(0);
+                                                }}
+                                            />
+                                        )}
+                                    </>
+                                ) : (
+                                    <Link
+                                        href={item.href || '/'}
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className='min-h-[44px] flex items-center justify-between text-secondary hover:text-primary transition-colors duration-300'
+                                    >
+                                        <span>{item.label}</span>
+                                    </Link>
+                                )}
                             </li>
                         ))}
                     </ul>

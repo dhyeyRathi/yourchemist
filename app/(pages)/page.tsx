@@ -7,7 +7,8 @@ import News from '@/components/HomePage/News'
 import React from 'react'
 import Testimonials from '@/components/Testimonials'
 import TopProducts from '@/components/HomePage/TopProducts'
-
+import { createMetadata } from '@/components/GetMetaData'
+export const generateMetadata = createMetadata("Homepage", true);
 const page = () => {
     return (
         <div className='w-full pt-24 sm:pt-28 xl:pt-36 flex flex-col items-center gap-12 sm:gap-16 xl:gap-[80px]'>

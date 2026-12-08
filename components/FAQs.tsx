@@ -1,51 +1,28 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Heading from './ui/Heading';
+import { faqType } from '@/actions/faqs'
+import { getFaqs } from '@/actions/faqs'
 
 const FAQs = () => {
-    // const [faqsData, setFaqsData] = useState<faqType[]>([]);
-    const [activeQuestion, setActiveQuestion] = useState<number | null>(null)
+    const [faqs, setFaqs] = useState<faqType[]>([])
+    const [activeQuestion, setActiveQuestion] = useState<number | string>()
 
-    // useEffect(() => {
-    //     async function getData() {
-    //         const data = await getFaqs();
-    //         setFaqsData(data ?? [])
-    //     }
+    const handleActive = (id: number | string) => {
+        setActiveQuestion(prev => prev = id);
+    };
+    useEffect(() => {
+        async function getData() {
+            const data = await getFaqs();
+            setFaqs(data ?? [])
+            handleActive(data[0]._id)
+        }
 
-    //     getData()
-    // }, [])
-    const faqsData = [
-        {
-            id: 1,
-            question: "How can Pharmacy First save time?",
-            answer:
-                "Pharmacy First will help you get seen by a healthcare professional quickly. Instead of waiting for a GP appointment, going to A&E or attending out-of-hours NHS services, you can walk into your nearest Well Pharmacy and have a private consultation with one of our pharmacists whenever you need to.",
-        },
-        {
-            id: 2,
-            question: "How do I place an order for my prescription online?",
-            answer:
-                "You can place your prescription order online through our website by selecting your required medicines, uploading your prescription if necessary, and completing the checkout process.",
-        },
-        {
-            id: 3,
-            question: "Will my personal information and medical details stay private and secure?",
-            answer:
-                "Yes, your personal information and medical details are handled securely and confidentially in accordance with applicable data protection regulations.",
-        },
-        {
-            id: 4,
-            question: "How long does it usually take for my medicines to be delivered?",
-            answer:
-                "Delivery times depend on the availability of your medicines and your delivery location. Once your order is confirmed, you will receive updates regarding its delivery.",
-        },
-        {
-            id: 5,
-            question: "In what ways can Pharmacy First help me save time compared to visiting a GP?",
-            answer:
-                "Pharmacy First allows you to consult a pharmacist directly for eligible conditions without needing to book or wait for a GP appointment, helping you get advice and treatment more quickly.",
-        },
-    ];
+
+        getData()
+
+    }, [])
+
     return (
         <section className='flex flex-col gap-6 sm:gap-8 lg:gap-[46px] items-center w-full'>
             <Heading>
@@ -53,16 +30,16 @@ const FAQs = () => {
 
             </Heading>
             <div className='w-full flex flex-col gap-3 sm:gap-4 lg:gap-[16px]'>
-                {faqsData.map((question) => {
-                    const isActive = activeQuestion === question.id;
+                {faqs.map((question) => {
+                    const isActive = activeQuestion === question._id;
                     return (
                         <div
-                            key={question.id}
+                            key={question._id}
                             className='w-full rounded-[8px] overflow-hidden bg-[#F4F4F4]'
                         >
                             <button
                                 type="button"
-                                onClick={() => setActiveQuestion(isActive ? null : question.id)}
+                                onClick={() => handleActive(question._id)}
                                 aria-expanded={isActive}
                                 className={`w-full px-[21px] py-[18px] flex items-center justify-between text-left transition-colors duration-300 ease-in-out cursor-pointer ${isActive ? 'bg-primary text-white' : 'bg-[#F4F4F4] text-secondary'
                                     }`}

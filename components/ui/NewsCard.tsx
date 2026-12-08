@@ -11,7 +11,7 @@ interface NewsCardProps {
 
 const NewsCard = ({ news }: NewsCardProps) => {
     return (
-        <div className='relative w-full xl:w-[425px] drop-shadow-[0px_0px_120px_rgba(0,0,0,0.2)] h-[420px] sm:h-[480px] xl:h-[540px] rounded-[20px] overflow-hidden 
+        <div className='relative w-full xl:w-[425px] drop-shadow-[0px_0px_60px_rgba(0,0,0,0.2)] h-[420px] sm:h-[480px] xl:h-[540px] rounded-[20px] overflow-hidden 
         hover:border border-primary transition-all duration-300'>
             <Image src={news.image} alt={news.title} width={1000} height={1000} className={`${news.imageStyle} w-full h-full`} />
             <div className='absolute z-50 w-[60px] flex flex-col items-center 
@@ -52,7 +52,7 @@ const NewsCard = ({ news }: NewsCardProps) => {
                         {news.title}
                     </h3>
                     <button className='text-primary flex text-[16px] font-[600] gap-[10px] items-center hover:gap-[14px] transition-all duration-300'>
-                        Read More <LongArrowRight className='stroke-primary' />
+                        Read More <LongArrowRight classNamePath='stroke-primary' />
                     </button>
                 </div>
 

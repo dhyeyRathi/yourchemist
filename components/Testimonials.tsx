@@ -5,50 +5,24 @@ import { TestimonialBgLeft, TestimonialBgRight } from './Icons/TestimonialBg'
 import TestimonialCard from './ui/TestimonialCard'
 import "swiper/css";
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Swiper as SwiperType } from 'swiper';
+import { getTestimonials } from '@/actions/testimonial-sanity'
+import { TestimonialType } from '@/actions/testimonial-sanity'
 
 const Testimonials = () => {
-    const testimonials = [
-        {
-            id: 1,
-            body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et",
-            author: "Peter Parker",
-            avatar: "/Images/avatar.png",
-            rating: 4,
-            post: "HR",
-            company: "Tech Master Ltd."
-        },
-        {
-            id: 2,
-            body: "Uniquely strategize 2.0 portals after fully researched vortals. Quickly repurpose front-end metrics through",
-            author: "Moris Jonson",
-            avatar: "/Images/avatar2.png",
-            rating: 5,
-            post: "CEO",
-            company: "Hosak Int. Ltd."
-        },
-        {
-            id: 3,
-            body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et",
-            author: "Peter Parker",
-            avatar: "/Images/avatar.png",
-            rating: 4,
-            post: "HR",
-            company: "Tech Master Ltd."
-        },
-        {
-            id: 4,
-            body: "Uniquely strategize 2.0 portals after fully researched vortals. Quickly repurpose front-end metrics through",
-            author: "Moris Jonson",
-            avatar: "/Images/avatar2.png",
-            rating: 5,
-            post: "CEO",
-            company: "Hosak Int. Ltd."
+    const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
+
+    useEffect(() => {
+        async function fetchTestimonials() {
+            const data = await getTestimonials();
+            setTestimonials(data ?? []);
         }
 
-    ]
+        fetchTestimonials();
+    }, []);
     const swiperRef = useRef<SwiperType | null>(null);
+
     return (
         <section className='bg-[#70B916]/15 w-[100vw] flex justify-center px-[20px] py-12 sm:px-[40px] sm:py-14 xl:p-[60px] relative overflow-x-clip overflow-y-clip'>
             <TestimonialBgLeft className='absolute left-0 top-0 z-[0] pointer-events-none' />
@@ -101,10 +75,10 @@ const Testimonials = () => {
                     >
                         {
                             testimonials.map((item) =>
-                                <SwiperSlide key={item.id} className=''>
+                                <SwiperSlide key={item._id} className=''>
                                     <TestimonialCard
-                                        id={item.id}
-                                        avatar={item.avatar}
+                                        id={item._id}
+                                        avatar={item.avatarUrl}
                                         rating={item.rating}
                                         post={item.post}
                                         company={item.company}

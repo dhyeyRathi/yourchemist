@@ -74,7 +74,7 @@ const Hero = () => {
                                     </p>
                                 </div>
                                 <button className='font-[500] text-16 group flex gap-[4px] items-center hover:gap-[8px] hover:text-[#56841E] transition-all duration-300'>
-                                    view all conditions <LongArrowRight className='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
+                                    view all conditions <LongArrowRight classNamePath='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
                                 </button>
                             </div>
                         </div>
@@ -91,7 +91,7 @@ const Hero = () => {
                                     </p>
                                 </div>
                                 <button className='font-[500] text-16 group flex gap-[4px] items-center hover:gap-[8px] hover:text-[#56841E] transition-all duration-300'>
-                                    Explore <LongArrowRight className='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
+                                    Explore <LongArrowRight classNamePath='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
                                 </button>
                             </div>
                         </div>
@@ -111,7 +111,7 @@ const Hero = () => {
                                     </p>
                                 </div>
                                 <button className='font-[500] text-16 group flex gap-[4px] items-center hover:gap-[8px] hover:text-[#56841E] transition-all duration-300'>
-                                    Explore <LongArrowRight className='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
+                                    Explore <LongArrowRight classNamePath='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
                                 </button>
                             </div>
                         </div>
@@ -129,7 +129,7 @@ const Hero = () => {
                                     </p>
                                 </div>
                                 <button className='font-[500] text-16 group flex gap-[4px] items-center hover:gap-[8px] hover:text-[#56841E] transition-all duration-300'>
-                                    view all conditions <LongArrowRight className='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
+                                    view all conditions <LongArrowRight classNamePath='group-hover:stroke-[#56841E] stroke-white transition-all duration-300' />
                                 </button>
                             </div>
                         </div>

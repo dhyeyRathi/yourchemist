@@ -3,7 +3,7 @@ import React from 'react'
 import { EmptyStar, GreyStar, HalfYellowStar, YellowStar } from '../Icons/Stars'
 
 interface TestimonialCardProps {
-    id?: number
+    id?: number | string
     className?: string
     body?: string
     author?: string
