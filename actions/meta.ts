@@ -44,7 +44,12 @@ const META_QUERY = `*[_type == "meta"] {
   "priority": seo.priority
 }`;
 export const getMeta = async () => {
-  const data = await client.fetch<metaProps[]>(META_QUERY);
+  try {
+    const data = await client.fetch<metaProps[]>(META_QUERY);
 
-  return (data ?? [])
+    return (data ?? [])
+  } catch (error) {
+    console.error('Failed to fetch metadata from Sanity:', error);
+    return [];
+  }
 }
