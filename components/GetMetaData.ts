@@ -39,7 +39,7 @@ const getMetaData = async ({ PageName, icon }: MetaDataProps) => {
         },
         keywords: pageMeta.keywords,
         alternates: {
-            canonical: `https://yourchemist-gamma.vercel.app${pageMeta.canonUrl || '/'}`
+            canonical: `${pageMeta.canonUrl || '/'}`
         },
 
         openGraph: {
