@@ -1,4 +1,4 @@
-import React from 'react'
+
 import Image from 'next/image'
 import Button from '../Button'
 import { SkinGradient } from '../ui/Gradients'
@@ -8,7 +8,11 @@ import { NHSnoBG } from '../Icons/Registrations'
 import Badge from '../ui/Badge'
 import { LongArrowRight } from '../Icons/Arrows'
 
+import SearchHints from '../ui/SearchHints'
+
 const Hero = () => {
+
+
     return (
         <section className='w-full flex flex-col items-center'>
             <SkinGradient className="h-[360px] w-[360px] left-[-175px] top-[-120px] opacity-80" />
@@ -20,7 +24,7 @@ const Hero = () => {
 
 
                     <Image
-                        src="/Images/hero-bg.webp"
+                        src="/Images/hero.webp"
                         alt="Hero background drop"
                         width={2000}
                         height={2000}
@@ -47,17 +51,7 @@ const Hero = () => {
                     <p className='text-center font-agenda text-[15px] sm:text-[16px] xl:text-[18px]'>
                         From common ailments to daily medications, our pharmacists provide professional guidance and prescriptions delivered safely to you.
                     </p>
-                    <div className='w-full bg-white rounded-100 flex justify-between px-[5px] py-[5px] items-center rounded-[100px] shadow-yc-sm xl:shadow-none'>
-                        <label className='sr-only' htmlFor='hero-search'>Search Conditions</label>
-                        <input
-                            id='hero-search'
-                            className='bg-white ml-3 sm:ml-[20px] w-full h-full text-[14px] sm:text-16 pl-2 sm:pl-6 font-acumin text-secondary outline-none flex items-center'
-                            placeholder='What Conditions are you looking for?'
-                        />
-                        <Button className='shrink-0'>
-                            Search
-                        </Button>
-                    </div>
+                    <SearchHints />
                 </div>
 
                 <div className='w-full flex flex-col gap-[20px] text-white items-center'>
