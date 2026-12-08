@@ -41,7 +41,8 @@ const SearchHints = () => {
             <input
                 onChange={(e) => setIsTyping(e.target.value)}
                 id='hero-search'
-                className='bg-white ml-3 sm:ml-[20px] w-full h-full text-[14px] sm:text-16 pl-2 sm:pl-6 font-acumin text-secondary outline-none flex items-center'
+                className='bg-white ml-3 sm:ml-[20px] w-full h-12 text-[14px] sm:text-16 pl-2 sm:pl-6 font-acumin text-secondary
+                 outline-none flex items-center'
                 placeholder='What Conditions are you looking for?'
             />
 
