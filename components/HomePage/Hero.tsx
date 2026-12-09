@@ -30,12 +30,12 @@ const Hero = () => {
                         height={2000}
                         className="w-full h-auto"
                     />
+                    <div className='w-full h-full absolute blur-[250px] bg-white inset-0 opacity-0' />
+                    <div className='w-[330px] h-[725px] absolute blur-[200px] bg-[#B2D236] left-[50%] top-[-12%] rotate-[77deg] opacity-70' />
 
-                    <div className='w-[330px] h-[725px] absolute blur-[250px] bg-[#B2D236] left-[50%] top-[-9%] rotate-[77deg] opacity-80' />
+                    <div className='w-[330px] h-[600px] absolute blur-[250px] bg-[#B2D236] right-[0%] top-[10%] rotate-[-77deg] opacity-30' />
 
-                    <div className='w-[330px] h-[600px] absolute blur-[250px] bg-[#B2D236] right-[0%] top-[10%] rotate-[-77deg] opacity-80' />
-
-                    <div className='w-[330px] h-[725px] absolute blur-[250px] bg-[#B2D236] left-[10%] top-[-12%] rotate-[-77deg] opacity-80' />
+                    <div className='w-[330px] h-[725px] absolute blur-[250px] bg-[#B2D236] left-[10%] top-[-12%] rotate-[-77deg] opacity-30' />
                 </div>
 
 
