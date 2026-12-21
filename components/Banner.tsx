@@ -36,12 +36,12 @@ const Banner = () => {
                 </div>
             </div>
 
-            <div className="relative mt-1 h-full overflow-hidden sm:mt-0  lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[53%]">
+            <div className="relative mt-1 h-[clamp(150px,42vw,270px)] overflow-hidden sm:mt-0  lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[53%]">
                 <Image
                     src="/Images/mobile.png"
                     alt=""
                     fill
-
+                    sizes="(max-width: 1023px) 100vw, 53vw"
                     className="absolute md:z-10 opacity-20 md:opacity-100"
                 />
                 <BannerArt className="pointer-events-none absolute top-0 right-0 z-0 " />
