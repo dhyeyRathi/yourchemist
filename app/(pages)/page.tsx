@@ -8,6 +8,7 @@ import React from 'react'
 import Testimonials from '@/components/Testimonials'
 import TopProducts from '@/components/HomePage/TopProducts'
 import { createMetadata } from '@/components/GetMetaData'
+import Banner from '@/components/Banner'
 export const generateMetadata = createMetadata("Homepage", true);
 const page = () => {
     return (
@@ -17,6 +18,7 @@ const page = () => {
             <TopProducts />
             <Testimonials />
             <Statistics />
+            <Banner></Banner>
             <FAQs />
             <News />
             <Newsletter />
